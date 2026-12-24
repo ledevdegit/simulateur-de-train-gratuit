@@ -10,7 +10,7 @@
     <header>
       <div>
         <h1>Simulateur de train gratuit</h1>
-        <p>Prototype open source inspiré d’Open Rails</p>
+        <p>Prototype open source pour Open Rails et Train Simulator</p>
       </div>
       <button id="demo-button" type="button">Charger la démo</button>
     </header>
@@ -19,8 +19,8 @@
       <aside class="panel content-panel">
         <h2>Contenus</h2>
         <label class="file-label" for="file-input">Importer des fichiers</label>
-        <input id="file-input" type="file" accept=".trk,.eng,.wag,.json" multiple>
-        <p class="help">Sélectionnez ensemble un parcours .trk, sa géométrie .json, une locomotive .eng et un ou plusieurs wagons .wag.</p>
+        <input id="file-input" type="file" accept=".trk,.eng,.wag,.json,.xml,.zip,.rwp,.ap" multiple>
+        <p class="help">Importez des fichiers Open Rails/MSTS, des XML Train Simulator ou des archives ZIP/RWP/AP créées par des fans. Les fichiers binaires non convertis sont ignorés avec un avertissement.</p>
         <section class="content-details">
           <h3 id="route-name">Aucun parcours</h3>
           <p id="route-description"></p>

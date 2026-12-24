@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<cRailVehicle xmlns:d="http://www.kuju.com/TnT/2003/Delta">
+  <DisplayName>
+    <Localisation-cUserLocalisedString>
+      <English d:type="cDeltaString">TS Fan Diesel</English>
+    </Localisation-cUserLocalisedString>
+  </DisplayName>
+  <RailVehicleComponent>
+    <Mass d:type="sFloat64">90</Mass>
+    <CollisionLength d:type="sFloat64">20</CollisionLength>
+    <CollisionWidth d:type="sFloat64">3.1</CollisionWidth>
+    <CollisionHeight d:type="sFloat64">4.2</CollisionHeight>
+    <MaxTractiveEffort d:type="cDeltaString">250kN</MaxTractiveEffort>
+    <MaxSpeed d:type="cDeltaString">160km/h</MaxSpeed>
+    <MaxPower d:type="cDeltaString">1500kW</MaxPower>
+  </RailVehicleComponent>
+</cRailVehicle>
