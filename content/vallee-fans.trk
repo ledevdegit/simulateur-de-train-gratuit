@@ -1,0 +1,6 @@
+Tr_RouteFile (
+    RouteID ( vallee-fans )
+    Name ( "Vallée des fans" )
+    Description ( "Parcours de démonstration créé pour le prototype." )
+    FileName ( vallee-fans.trk )
+)

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulateur de train gratuit</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>Simulateur de train gratuit</h1>
+        <p>Prototype open source inspiré d’Open Rails</p>
+      </div>
+      <button id="demo-button" type="button">Charger la démo</button>
+    </header>
+
+    <main>
+      <aside class="panel content-panel">
+        <h2>Contenus</h2>
+        <label class="file-label" for="file-input">Importer des fichiers</label>
+        <input id="file-input" type="file" accept=".trk,.eng,.wag,.json" multiple>
+        <p class="help">Sélectionnez ensemble un parcours .trk, sa géométrie .json, une locomotive .eng et un ou plusieurs wagons .wag.</p>
+        <section class="content-details">
+          <h3 id="route-name">Aucun parcours</h3>
+          <p id="route-description"></p>
+          <p id="vehicle-info"></p>
+          <p id="warnings" class="warnings" role="status"></p>
+        </section>
+      </aside>
+
+      <section class="viewport" aria-label="Vue du simulateur">
+        <canvas id="scene"></canvas>
+        <div class="dashboard">
+          <div><strong id="speed">0</strong><span>km/h</span></div>
+          <div><strong id="distance">0.00</strong><span>km parcourus</span></div>
+        </div>
+      </section>
+
+      <section class="panel driving-panel">
+        <h2>Conduite</h2>
+        <label for="throttle">Accélérateur <output id="throttle-value">0 %</output></label>
+        <input id="throttle" type="range" min="0" max="100" value="0">
+        <label for="brake">Frein <output id="brake-value">100 %</output></label>
+        <input id="brake" type="range" min="0" max="100" value="100">
+        <div class="buttons">
+          <button id="toggle-button" type="button" disabled>Démarrer</button>
+          <button id="reset-button" type="button">Réinitialiser</button>
+        </div>
+        <p class="help">Physique simplifiée : masse, effort de traction, puissance, résistance et pente.</p>
+      </section>
+    </main>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
