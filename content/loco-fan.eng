@@ -1,0 +1,24 @@
+SIMISA@@1000
+AuthName ( "Loco Fan Diesel" )
+Engine (
+    Wagon (
+        Mass ( 90000kg )
+        Width ( 3.1m )
+        Height ( 4.2m )
+        ORTSLengthCarBody ( 20m )
+    )
+    Engine (
+        Type ( Diesel )
+        MaxForce ( 250kN )
+        MaxContinuousForce ( 180kN )
+        MaxVelocity ( 160km/h )
+        ORTSDieselEngines (
+            Diesel (
+                MaximalPower ( 1500kW )
+            )
+        )
+    )
+    Brake (
+        Type ( Air )
+    )
+)

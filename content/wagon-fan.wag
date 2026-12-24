@@ -1,0 +1,8 @@
+SIMISA@@1000
+AuthName ( "Wagon Fan" )
+Wagon (
+    Mass ( 24000kg )
+    Width ( 3m )
+    Height ( 4m )
+    ORTSLengthCarBody ( 18m )
+)
