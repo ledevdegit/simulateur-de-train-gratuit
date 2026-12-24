@@ -12,7 +12,11 @@ const mimeTypes = {
   '.json': 'application/json; charset=utf-8',
   '.eng': 'text/plain; charset=utf-8',
   '.wag': 'text/plain; charset=utf-8',
-  '.trk': 'text/plain; charset=utf-8'
+  '.trk': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
+  '.zip': 'application/zip',
+  '.rwp': 'application/zip',
+  '.ap': 'application/zip'
 };
 
 const server = createServer(async (request, response) => {

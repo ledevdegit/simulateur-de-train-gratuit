@@ -17,6 +17,8 @@ Ouvrez ensuite `http://127.0.0.1:8080`. Le serveur écoute uniquement sur la bou
 - Page HTML/CSS/JavaScript avec une vue 3D légère en canvas.
 - Import de métadonnées Open Rails/MSTS `.trk`.
 - Import de locomotives `.eng` et de wagons `.wag` texte.
+- Import d’archives `.zip`, `.rwp` et `.ap`, y compris les archives imbriquées.
+- Lecture best effort des métadonnées et de la masse des XML Train Simulator.
 - Géométrie de voie dans un JSON ouvert au format `fan-sim-route`.
 - Physique simplifiée : masse, effort de traction, puissance, résistance et pente.
 - Contenus de démonstration originaux dans `content/`.
@@ -29,7 +31,7 @@ npm test
 
 ## Compatibilité et limites
 
-Le prototype lit les paramètres texte courants des fichiers Open Rails/MSTS. Il ne lit pas encore la géométrie complète `.tdb/.dat`, les modèles 3D binaires `.s`, les textures `.ace` ou les formats propriétaires de Train Simulator. Pour Train Simulator, une conversion préalable vers les formats ouverts documentés sera nécessaire.
+Le prototype lit les paramètres texte courants des fichiers Open Rails/MSTS et les archives ZIP/RWP/AP. Pour Train Simulator, il lit les métadonnées `RouteProperties.xml` et les paramètres XML disponibles des véhicules ; la masse numérique est interprétée en tonnes impériales. Il ne lit pas encore la géométrie complète `.tdb/.dat`, les modèles 3D binaires `.s`, les textures `.ace`, les blueprints `.bin` ou les formats propriétaires de Train Simulator. Sans géométrie convertie, une voie droite temporaire est utilisée et les paramètres de traction génériques sont signalés.
 
 La géométrie JSON utilise des points `[x, y, z]` en mètres :
 

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<cRailVehicle xmlns:d="http://www.kuju.com/TnT/2003/Delta">
+  <DisplayName>
+    <Localisation-cUserLocalisedString>
+      <English d:type="cDeltaString">TS Fan Wagon</English>
+    </Localisation-cUserLocalisedString>
+  </DisplayName>
+  <RailVehicleComponent>
+    <Mass d:type="sFloat64">24</Mass>
+    <CollisionLength d:type="sFloat64">18</CollisionLength>
+    <CollisionWidth d:type="sFloat64">3</CollisionWidth>
+    <CollisionHeight d:type="sFloat64">4</CollisionHeight>
+  </RailVehicleComponent>
+</cRailVehicle>

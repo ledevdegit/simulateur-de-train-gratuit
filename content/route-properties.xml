@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<cRouteProperties xmlns:d="http://www.kuju.com/TnT/2003/Delta">
+  <ID>
+    <cGUID>
+      <DevString d:type="cDeltaString">fan-ts-route</DevString>
+    </cGUID>
+  </ID>
+  <DisplayName>
+    <Localisation-cUserLocalisedString>
+      <English d:type="cDeltaString">Parcours Fan TS</English>
+      <French d:type="cDeltaString">Parcours fan TS</French>
+    </Localisation-cUserLocalisedString>
+  </DisplayName>
+  <BlueprintID>
+    <iBlueprintLibrary-cAbsoluteBlueprintID>
+      <BlueprintID d:type="cDeltaString">TemplateRoutes/FanRoute.xml</BlueprintID>
+    </iBlueprintLibrary-cAbsoluteBlueprintID>
+  </BlueprintID>
+</cRouteProperties>

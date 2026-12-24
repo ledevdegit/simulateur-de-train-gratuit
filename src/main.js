@@ -1,4 +1,4 @@
-import { parseRouteGeometry, parseRouteMetadata, parseVehicle } from './content.js';
+import { importContent } from './archive.js';
 import { createSimulation, setControls, stepSimulation } from './physics.js';
 import { createStraightRoute, prepareRoute } from './route.js';
 import { renderScene } from './renderer.js';
@@ -27,7 +27,7 @@ let warnings = [];
 
 function updateInfo() {
   elements.routeName.textContent = content.metadata?.name ?? content.geometry?.name ?? 'Aucun parcours';
-  elements.routeDescription.textContent = content.metadata?.description ?? 'Importez un fichier .trk et une géométrie JSON.';
+  elements.routeDescription.textContent = content.metadata?.description ?? 'Importez des fichiers ou une archive ZIP/RWP/AP.';
   elements.vehicleInfo.textContent = simulation
     ? `${simulation.vehicles[0].name} · ${simulation.vehicles.length - 1} wagon(s) · ${Math.round(simulation.totalMass / 1000)} t`
     : 'Aucune locomotive chargée';
@@ -48,7 +48,7 @@ function updateToggle() {
 
 function startSimulation() {
   if (!content.locomotive) {
-    warnings = [...warnings, 'Ajoutez une locomotive .eng pour démarrer la simulation.'];
+    warnings = [...warnings, 'Ajoutez une locomotive .eng ou un XML Train Simulator pour démarrer.'];
     updateInfo();
     return;
   }
@@ -64,65 +64,55 @@ function startSimulation() {
   updateToggle();
 }
 
-async function fetchText(path) {
+async function fetchData(path) {
   const response = await fetch(path);
   if (!response.ok) {
     throw new Error(`Impossible de charger ${path}`);
   }
-  return response.text();
+  return new Uint8Array(await response.arrayBuffer());
 }
 
 async function loadDemo() {
-  const [routeFile, geometryFile, engineFile, wagonFile] = await Promise.all([
-    fetchText('./content/vallee-fans.trk'),
-    fetchText('./content/vallee-fans.json'),
-    fetchText('./content/loco-fan.eng'),
-    fetchText('./content/wagon-fan.wag')
-  ]);
-  const wagon = parseVehicle(wagonFile, 'wagon');
-  content = {
-    metadata: parseRouteMetadata(routeFile),
-    geometry: parseRouteGeometry(geometryFile),
-    locomotive: parseVehicle(engineFile, 'locomotive'),
-    wagons: [wagon, { ...wagon, name: `${wagon.name} 2` }]
-  };
-  warnings = [];
+  const paths = [
+    './content/vallee-fans.trk',
+    './content/vallee-fans.json',
+    './content/loco-fan.eng',
+    './content/wagon-fan.wag'
+  ];
+  const files = await Promise.all(paths.map(async path => ({
+    name: path.split('/').pop(),
+    data: await fetchData(path)
+  })));
+  const result = await importContent(files);
+  content = result.content;
+  if (content.wagons[0]) {
+    content.wagons.push({ ...content.wagons[0], name: `${content.wagons[0].name} 2` });
+  }
+  warnings = result.warnings;
   startSimulation();
 }
 
 async function importFiles(event) {
-  const imported = { metadata: null, geometry: null, locomotive: null, wagons: [] };
-  const importWarnings = [];
-
-  for (const file of event.target.files) {
-    const extension = file.name.split('.').pop().toLowerCase();
-    const text = await file.text();
-    try {
-      if (extension === 'trk') {
-        imported.metadata = parseRouteMetadata(text);
-      } else if (extension === 'eng') {
-        imported.locomotive = parseVehicle(text, 'locomotive');
-      } else if (extension === 'wag') {
-        imported.wagons.push(parseVehicle(text, 'wagon'));
-      } else if (extension === 'json') {
-        imported.geometry = parseRouteGeometry(text);
-      } else {
-        importWarnings.push(`${file.name}: extension non prise en charge`);
-      }
-    } catch (error) {
-      importWarnings.push(`${file.name}: ${error.message}`);
+  try {
+    const files = await Promise.all(Array.from(event.target.files, async file => ({
+      name: file.name,
+      data: new Uint8Array(await file.arrayBuffer())
+    })));
+    const result = await importContent(files);
+    if (result.content.metadata || result.content.geometry || result.content.locomotive || result.content.wagons.length) {
+      content = result.content;
+      warnings = result.warnings;
+      startSimulation();
+    } else {
+      warnings = [...result.warnings, 'Aucun contenu compatible trouvé dans la sélection.'];
+      updateInfo();
     }
-  }
-
-  if (imported.metadata || imported.geometry || imported.locomotive || imported.wagons.length) {
-    content = imported;
-    warnings = importWarnings;
-    startSimulation();
-  } else {
-    warnings = importWarnings;
+  } catch (error) {
+    warnings = [error.message];
     updateInfo();
+  } finally {
+    event.target.value = '';
   }
-  event.target.value = '';
 }
 
 function updateControls() {
